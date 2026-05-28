@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Pembuatan Website - ZWM</title>
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* --- VARIABEL WARNA --- */
+        :root {
+            --primary: #2563eb; /* Biru Utama */
+            --dark: #0f172a;
+            --accent: #f59e0b; /* Oranye Emas */
+            --light: #eff6ff;
+            --white: #ffffff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo span { color: var(--primary); }
+
+        .btn-wa-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-wa-header:hover { background-color: #1d4ed8; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 100px 5% 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- PAKET HARGA --- */
+        .pricing-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        /* Kartu Rekomendasi (Paket Tengah) */
+        .pricing-card.popular {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .paket-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .harga {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .harga span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .divider {
+            height: 2px;
+            background: #e2e8f0;
+            margin: 25px 0;
+        }
+
+        .fitur-list {
+            text-align: left;
+        }
+
+        .fitur-list li {
+            padding: 10px 0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .fitur-list li:last-child { border-bottom: none; }
+
+        .check {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-pilih {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover { background-color: #1d4ed8; }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* --- TENTANG KAMI --- */
+        .about {
+            background-color: var(--light);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: #475569;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 5% 20px;
+            text-align: center;
+        }
+
+        .footer p { color: #94a3b8; margin-bottom: 20px; }
+        
+        .social-links a {
+            margin: 0 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* --- FLOATING WA --- */
+        .float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .float-wa:hover {
+            background-color: #20b857;
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: translateY(-10px); }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ZWM <span>Solution</span></div>
+        <!-- GANTI NOMOR WA ANDA -->
+        <a href="https://wa.me/6281234567890?text=Halo%20ZWM%2C%20saya%20ingin%20tahu%20info%20lebih%20anjut" class="btn-wa-header" target="_blank">Hubungi Kami</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="tagline">Jasa Pembuatan Website Profesional</div>
+        <h1>Wujudkan Website Impian Anda</h1>
+        <p>Tampilan modern, responsif di semua perangkat, dan SEO friendly. Mulai dari desain simple hingga fitur lengkap.</p>
+    </section>
+
+    <!-- Section Paket Harga -->
+    <section class="pricing-section" id="harga">
+        <div class="section-title">
+            <h2>Paket Layanan</h2>
+            <p>Silakan pilih paket yang sesuai dengan kebutuhan Anda</p>
+        </div>
+
+        <div class="pricing-grid">
+            
+            <!-- PAKET 1: BIASA -->
+            <div class="pricing-card">
+                <div class="paket-name">Paket Biasa</div>
+                <div class="harga">Rp 500.000</div>
+                <div class="divider"></div>
+                <ul class="fitur-list">
+                    <li><span class="check">✓</span> 1 Halaman Website</li>
+                    <li><span class="check">✓</span> Desain Simple & Elegan</li>
+                    <li><span class="check">✓</span> Responsif (Mobile)</li>
+                    <li><span class="check">✓</span> Optimasi Gambar</li>
+                    <li><span class="check">✓</span> Revisi 1x</li>
+                    <li><span class="check">✓</span> Gratis Hosting 1 Tahun</li>
+                </ul>
+                <!-- GANTI NO WA UNTUK PAKET INI -->
+                <a href="https://wa.me/6281234567890?text=Halo%20ZWM%2C%20saya%20ingin%20pemesanan%20Paket%20Biasa%20(Rp%20500rb)" class="btn-pilih btn-outline" target="_blank">Pilih Paket</a>
+            </div>
+
+            <!-- PAKET 2: BERKELAS (REKOMENDASI) -->
+            <div class="pricing-card popular">
+                <div class="badge">Best Seller</div>
+                <div class="paket-name">Paket Berkelas</div>
+                <div class="harga">Rp 1.500.000</div>
+                <div class="divider"></div>
+                <ul class="fitur-list">
+                    <li><span class="check">✓</span> 5 Halaman Website</li>
+                    <li><span class="check">✓</span> Desain Custom Premium</li>
+                    <li><span class="check">✓</span> Animasi Interaktif</li>
+                    <li><span class="check">✓</span> Formulir Kontak</li>
+                    <li><span class="check">✓</span> Integrasi WhatsApp</li>
+                    <li><span class="check">✓</span> SEO Dasar</li>
+                    <li><span class="check">✓</span> Revisi 3x</li>
+                    <li><span class="check">✓</span> Gratis Domain (.com)</li>
+                </ul>
+                <!-- GANTI NO WA UNTUK PAKET INI -->
+                <a href="https://wa.me/6281234567890?text=Halo%20ZWM%2C%20saya%20ingin%20pemesanan%20Paket%20Berkelas%20(Rp%201.5jt)" class="btn-pilih btn-primary" target="_blank">Pilih Paket</a>
+            </div>
+
+            <!-- PAKET 3: SUPREME -->
+            <div class="pricing-card">
+                <div class="paket-name">Paket Supreme</div>
+                <div class="harga">Rp 5.000.000</div>
+                <div class="divider"></div>
+                <ul class="fitur-list">
+                    <li><span class="check">✓</span> 10+ Halaman Website</li>
+                    <li><span class="check">✓</span> Desain Eksklusif</li>
+                    <li><span class="check">✓</span> Sistem E-Commerce/Toko</li>
+                    <li><span class="check">✓</span> Dashboard Admin</li>
+                    <li><span class="check">✓</span> Pembayaran Online</li>
+                    <li><span class="check">✓</span> SEO Lanjutan</li>
+                    <li><span class="check">✓</span> Unlimited Revisi</li>
+                    <li><span class="check">✓</span> Gratis SSL & Maintenance</li>
+                </ul>
+                <!-- GANTI NO WA UNTUK PAKET INI -->
+                <a href="https://wa.me/6281234567890?text=Halo%20ZWM%2C%20saya%20ingin%20pemesanan%20Paket%20Supreme%20(Rp%205jt)" class="btn-pilih btn-outline" target="_blank">Pilih Paket</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>Tentang ZWM Solution</h2>
+        <p>Kami adalah penyedia jasa pembuatan website profesional yang siap membantu bisnis vagy profil Anda go digital. Dengan harga terjangkau dan kualitas terjamin, kami pastikan mendapatkan website yang sesuai keinginan.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer">
+            <p>ZWM Solution - Jasa Pembuatan Website Terpercaya</p>
+            <p>Hubungi kami via WhatsApp untuk konsultasi gratis!</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Email</a>
+            </div>
+            <br><br>
+            <p style="font-size: 0.8rem;">&copy; 2024 ZWM Solution. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <!-- GANTI NOMOR WA ANDA -->
+    <a href="https://wa.me/6281234567890" class="float-wa" target="_blank" title="Chat WhatsApp">
+        &#128172;
+    </a>
+
+</body>
+                          </html>
